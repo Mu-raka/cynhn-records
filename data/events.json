@@ -31411,6 +31411,207 @@
    "members": [],
    "id": 119666,
    "added": "2026-10-26"
+  },
+  {
+   "date": "2027-04-11",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "新潟・GOLDEN PIGS RED STAGE",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128523"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 678333,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-04-24",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "静岡・SOUND SHOWER ark",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128524"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 307742,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-04-29",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "埼玉・HEAVEN’S ROCK さいたま新都心 VJ-3",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128525"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 647429,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-05-05",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "福岡・DRUM Be-1",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128527"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 522894,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-05-16",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "千葉・柏PALOOZA",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128528"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 313247,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-05-23",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "神奈川・SUPERNOVA KAWASAKI",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128529"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 716223,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-05-29",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "北海道・cube garden",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128530"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 702537,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-05-30",
+   "type": "live",
+   "title": "北海道イベントライブ出演予定",
+   "note": "",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128536"
+    }
+   ],
+   "tags": [
+    "ライブ"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 868045,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-06-06",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "大阪・Music Club JANUS",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128531"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 563568,
+   "added": "2026-11-23"
+  },
+  {
+   "date": "2027-07-08",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027開催決定！TOUR FINAL & 10th Anniversary Liveは2027.7.8(木)EX THEATER ROPPONGIにて！",
+   "note": "",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128290"
+    }
+   ],
+   "tags": [
+    "ツアー",
+    "ワンマン"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 357945,
+   "added": "2026-11-23"
   }
  ]
 }
