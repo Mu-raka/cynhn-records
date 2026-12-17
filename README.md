@@ -200,6 +200,8 @@ python3 tools/enrich.py
 1. 公式サイトの LIVE/EVENT 一覧（1ページ目）を `日付|カテゴリ|タイトル|URL` の形で書き写し、
    `python3 tools/prepend_official.py 書き写したファイル` → `python3 tools/import_official.py` → `python3 tools/enrich.py`
    （enrich.py は、すでに付いている id・タグ・メンバーを変えません。新しい出来事には id と `added`（追加日）が付きます）
+   - 「イベントライブ出演予定」のような仮の出来事は、同じ日にイベント名の決まったライブ・ツアーが載ると import_official.py が自動で削除し、
+     元データ（`data/raw/official_live_event.txt`）の行を SKIP にして復活しないようにします（セトリや特設ページが付いているものは消しません）
 2. X のタブで `tools/x_weekly.js` を実行して、直近2週間の開催日のツイートを集める
    （ファンのアカウント一覧はブラウザの localStorage `cyn_fanlist` にだけ置き、リポジトリには入れません）
 3. 集めた結果を `python3 tools/merge_x_weekly.py fan ファイル` / `python3 tools/merge_x_weekly.py mem ファイル` で足す

@@ -13,6 +13,10 @@
 既存の出来事と同じ日付・同じ公演と判断したものは新規追加せず、
 既存の出来事に公式ページを出典として追記します。
 同じURLがすでに出典にあるものは二重に取り込みません（何度実行しても安全）。
+
+「イベントライブ出演予定」のような仮の出来事は、同じ日にライブ・ツアーの出来事
+（イベント名が決まったもの）が載ったら自動で削除し、元データの行を SKIP にして
+次回の取り込みで復活しないようにします。
 """
 import json, re, sys, pathlib
 
@@ -28,6 +32,33 @@ MANUAL_MERGE = {
     "https://cynhn.com/contents/680824": "台湾の対バン",
     "https://cynhn.com/contents/1004713": "LAVILITH",
 }
+
+# イベント名が決まる前の仮の告知（例：「イベントライブ出演予定」「北海道イベントライブ出演予定」）
+PLACEHOLDER = re.compile(r"^\S{0,8}?(イベント)?(ライブ)?出演予定$")
+# 仮の出来事に、人の手で足した情報が付いていたら自動では消さない
+CURATED = ("setlist", "special")
+
+def is_placeholder(e):
+    return bool(PLACEHOLDER.match(e.get("title", "").strip())) and not any(e.get(k) for k in CURATED)
+
+def drop_placeholders(events):
+    """同じ日に、仮ではないライブ・ツアーの出来事がある仮の出来事を取り除く。取り除いたものを返す。"""
+    real_days = {e["date"] for e in events if e["type"] in ("live", "tour") and not is_placeholder(e)}
+    gone = [e for e in events if is_placeholder(e) and e["type"] in ("live", "tour") and e["date"] in real_days]
+    ids = {id(e) for e in gone}
+    events[:] = [e for e in events if id(e) not in ids]
+    return gone
+
+def skip_raw_lines(urls):
+    """元データの行のカテゴリを SKIP にする（次回の取り込みで復活させないため）。"""
+    out, n = [], 0
+    for line in RAW.read_text(encoding="utf-8").splitlines():
+        parts = line.split("|")
+        if len(parts) >= 4 and parts[3] in urls and parts[1] != "SKIP":
+            parts[1] = "SKIP"; line = "|".join(parts); n += 1
+        out.append(line)
+    RAW.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return n
 
 CANCEL = re.compile(r"中止|出演キャンセル")
 POSTPONE = re.compile(r"延期")
@@ -151,7 +182,7 @@ def main():
         best, score = None, 0.0
         for i, e in enumerate(original):
             same_day = e["date"] == date or (end and date <= e["date"] <= end)
-            if not same_day:
+            if not same_day or is_placeholder(e):
                 continue
             compatible = (k in ("live", "tour") and e["type"] in ("live", "tour", "member")) or \
                          (k == "event" and e["type"] in ("other", "event", "media"))
@@ -195,13 +226,18 @@ def main():
         added.append(ev)
 
     events.sort(key=lambda e: e["date"])
-    print(f"追加 {len(added)}件 / 既存に出典を追記 {len(merged)}件 / 対象外 {skipped}件")
+    gone = drop_placeholders(events)
+    print(f"追加 {len(added)}件 / 既存に出典を追記 {len(merged)}件 / 対象外 {skipped}件 / 仮の出来事を削除 {len(gone)}件")
+    for g in gone:
+        print("DROP", g["date"], g["title"], "(イベント名が決まった出来事が同じ日にあるため)")
     if DRY:
         for m in merged:
             print("MERGE", *m)
         for a in added[:40]:
             print("ADD", a["date"], a["type"], a["title"], "|", a["note"], a.get("status", ""))
         return
+    if gone:
+        skip_raw_lines({s["url"] for g in gone for s in g.get("src", [])})
     EVENTS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 if __name__ == "__main__":
