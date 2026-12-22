@@ -26,22 +26,31 @@
     n = parseFloat(m[1].replace(/,/g, "")); if (m[2] === "K") n *= 1e3; if (m[2] === "M") n *= 1e6; return Math.round(n);
   }
   var body = function () { return (document.querySelector("main") || document.body).innerText; };
-  // Xが「問題が発生しました」（回数制限）を出したら10分待って、最大3回までやり直す
-  async function search(q, live) {
-    for (var t = 0; t < 4; t++) {
-      var r = await search1(q, live);
-      if (!r.err) return r.out;
-      R.log.push("X error (" + (t + 1) + ") " + new Date().toLocaleTimeString());
-      if (t < 3) { R.status += " / waiting 10min"; await S(600000); }
-    }
-    R.errors = (R.errors || 0) + 1;
-    return {};
-  }
-  async function search1(q, live) {
+  var hasTw = function () { return !!document.querySelector('article[data-testid="tweet"] time'); };
+  var none = function () { return /検索結果はありません|No results/.test(body()); };
+  var isErr = function () { return /問題が発生しました|Something went wrong/.test(body()) && !hasTw(); };
+  async function waitLoad() { for (var k = 0; k < 40; k++) { await S(500); if (hasTw() || (k > 8 && (none() || isErr()))) break; } }
+  // 前の検索で下まで送った位置が残っていると、件数の少ない検索では何も描かれず空白になる（0件に見える）。必ず先頭に戻す
+  async function open(q, live) {
     history.pushState({}, "", "/search?q=" + encodeURIComponent(q) + "&src=typed_query" + (live ? "&f=live" : ""));
     window.dispatchEvent(new PopStateEvent("popstate", { state: {} }));
-    for (var k = 0; k < 24; k++) { await S(500); if (document.querySelector('article[data-testid="tweet"] time') || (k > 8 && /検索結果はありません|No results|問題が発生/.test(body()))) break; }
-    if (/問題が発生しました|Something went wrong/.test(body()) && !document.querySelector('article[data-testid="tweet"]')) return { err: true };
+    window.scrollTo(0, 0); await S(1500); await waitLoad(); window.scrollTo(0, 0); await S(1500); await waitLoad();
+  }
+  // うまく開けなかったとき（投稿も「検索結果はありません」も出ないとき）は、1分→10分→10分と待って取り直す。
+  // ・「問題が発生しました」（回数制限）の画面は、検索し直しても残り続けるので「やりなおす」ボタンを押す
+  // ・何も出ない空白の画面のこともある。このときは別のページを経由して開き直す
+  // それでもだめなら window.__wk.errors に数える。その日付は結果が欠けているので、ページを読み込み直してもう一度集める
+  async function search(q, live) {
+    await open(q, live);
+    for (var t = 0; t < 3 && !hasTw() && !none(); t++) {
+      R.log.push("X " + (isErr() ? "error" : "blank") + " (" + (t + 1) + ") " + new Date().toLocaleTimeString());
+      R.status = R.status.replace(/ \/ waiting.*$/, "") + " / waiting " + (t ? 10 : 1) + "min";
+      await S(t ? 600000 : 60000);
+      var b = Array.prototype.find.call(document.querySelectorAll('button,[role="button"]'), function (x) { return /^(やりなおす|再試行|Retry)$/.test(x.innerText.trim()); });
+      if (b) { b.click(); await waitLoad(); }
+      else { history.pushState({}, "", "/explore"); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); await S(4000); await open(q, live); }
+    }
+    if (!hasTw() && !none()) { R.errors = (R.errors || 0) + 1; R.log.push("あきらめた検索：" + q.slice(-40)); return {}; }
     var out = {}, idle = 0;
     for (var r = 0; r < 30 && idle < 3; r++) {
       var n = Object.keys(out).length;
@@ -54,7 +63,7 @@
       window.scrollBy(0, 2500); await S(1500);
       idle = Object.keys(out).length === n ? idle + 1 : 0;
     }
-    return { out: out };
+    return out;
   }
   function line(d, items) {
     var s = items.reduce(function (a, x) { return (a + BigInt(x[0]) + BigInt(x[1])) % P; }, 0n);
@@ -78,7 +87,7 @@
       var mem = Object.keys(m).filter(function (id) { var t = m[id]; return t.day === d && MEMS.indexOf(t.h) >= 0 && t.tx.length >= 30 && EV.test(t.tx) && POS.test(t.tx) && !NG.test(t.tx); })
         .map(function (id) { return [id, m[id].likes]; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 3);
       if (mem.length) memOut.push(line(d, mem));
-      R.log.push(d + " fans " + fans.length + " / members " + mem.length);
+      R.log.push(d + " fans " + fans.length + " (seen " + Object.keys(a1).length + "+" + Object.keys(a2).length + ") / members " + mem.length + " (seen " + Object.keys(m).length + ")");
       localStorage.setItem("cyn_weekly_fan", fanOut.join("\n")); localStorage.setItem("cyn_weekly_mem", memOut.join("\n"));
     }
     R.status = "finished"; R.active = false;

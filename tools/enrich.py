@@ -87,6 +87,8 @@ def main():
         e.setdefault("added", __import__("datetime").date.today().isoformat())
     data["meta"]["tags"] = ["ワンマン", "ライブ", "フェス", "ツアー", "生誕", "リリース", "特典会", "ファンイベント",
                             "配信", "展示", "メディア", "メンバー", "その他"]
+    # 「最終更新」は、いちばん新しく出来事を足した日に進める
+    data["meta"]["updated"] = max([data["meta"].get("updated", "")] + [e.get("added", "") for e in data["events"]])
     EVENTS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     from collections import Counter
     c = Counter(t for e in data["events"] for t in e["tags"])

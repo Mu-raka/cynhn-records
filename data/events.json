@@ -1,7 +1,7 @@
 {
  "meta": {
   "group": "CYNHN",
-  "updated": "2026-10-10",
+  "updated": "2026-12-22",
   "types": {
    "member": "メンバー",
    "release": "リリース",
@@ -31234,6 +31234,27 @@
    "id": 502749
   },
   {
+   "date": "2026-12-10",
+   "type": "event",
+   "title": "⭐️あつまれ！たむちゃんず⭐️〜一緒に盃を交わすの巻！〜",
+   "note": ".yell Live FC限定／gallery&barくらげ",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1133632"
+    }
+   ],
+   "tags": [
+    "ファンイベント"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 344115,
+   "added": "2026-12-22",
+   "tags_manual": true
+  },
+  {
    "date": "2026-12-16",
    "type": "live",
    "title": "定期イベント「目指せ!JOYSOUND親善大使 Vol.37 X'mas＆忘年会SP」",
@@ -31333,6 +31354,209 @@
    "added": "2026-11-16"
   },
   {
+   "date": "2027-01-10",
+   "type": "live",
+   "title": "DIALOGUE＋ライブ『新曲初披露公演「キイテカラミル」 ＋ DIALOGUE＋ New Year LIVE!!』",
+   "note": "",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1133666"
+    }
+   ],
+   "tags": [
+    "ライブ"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 686620,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-11",
+   "type": "event",
+   "title": "ぽやらNight〜二〇二七新年会の巻〜",
+   "note": "gallery&barくらげ",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1140777"
+    }
+   ],
+   "tags": [
+    "ファンイベント"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 586316,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-15",
+   "type": "event",
+   "title": "「『ロリィタ部綺想活動』 面影は、そのフレームに留まる。」",
+   "note": "キャラモードスタジオ2号店",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1137908"
+    }
+   ],
+   "tags": [
+    "ファンイベント"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 552462,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-16",
+   "type": "event",
+   "title": "月雲ねる ディアステージ10周年イベント",
+   "note": "秋葉原ディアステージ",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1134465"
+    }
+   ],
+   "tags": [
+    "生誕"
+   ],
+   "imp": 1,
+   "members": [
+    "月雲ねる"
+   ],
+   "id": 707975,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-20",
+   "type": "event",
+   "title": "CYNHN定期イベント「目指せ!JOYSOUND親善大使」 Vol.38",
+   "note": "J-SQUARE SHINAGAWA",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1138361"
+    }
+   ],
+   "tags": [
+    "ファンイベント"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 361922,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-23",
+   "type": "event",
+   "title": "某所イベント出演予定",
+   "note": "",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1134183"
+    }
+   ],
+   "tags": [
+    "ファンイベント"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 462044,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-24",
+   "type": "event",
+   "title": "三峽でCYNHNと藍染体験＆ティータイム",
+   "note": "新北市某所",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1137578"
+    }
+   ],
+   "tags": [
+    "ファンイベント"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 238162,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-30",
+   "type": "live",
+   "title": "雨模様のソラリス 対バン TOUR 2027-雨奇晴好-",
+   "note": "広島 SIX ONE Live STAR",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1133894"
+    }
+   ],
+   "tags": [
+    "ライブ"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 534885,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-01-31",
+   "type": "live",
+   "title": "大阪イベントライブ出演予定",
+   "note": "",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1133895"
+    }
+   ],
+   "tags": [
+    "ライブ"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 493623,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-02-20",
+   "type": "live",
+   "title": "Output 15th ANNIVERSARY Output Revolution - 2部 -",
+   "note": "沖縄Output",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1133622"
+    }
+   ],
+   "tags": [
+    "ライブ"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 759175,
+   "added": "2026-12-22",
+   "tags_manual": true
+  },
+  {
    "date": "2027-02-21",
    "type": "live",
    "title": "Output 15th ANNIVERSARY『CYNHN × fishbowl TWO-MAN LIVE』",
@@ -31353,6 +31577,46 @@
    "added": "2026-11-16"
   },
   {
+   "date": "2027-02-25",
+   "type": "live",
+   "title": "QUIN ARIA Debut Live「Prelude」",
+   "note": "浅草花劇場",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1140873"
+    }
+   ],
+   "tags": [
+    "ライブ"
+   ],
+   "imp": 1,
+   "members": [],
+   "id": 274397,
+   "added": "2026-12-22"
+  },
+  {
+   "date": "2027-03-06",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "宮城・仙台MACANA",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128520"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 443119,
+   "added": "2026-12-22"
+  },
+  {
    "date": "2027-03-13",
    "type": "live",
    "title": "IDORISE!! FESTIVAL 2027",
@@ -31371,6 +31635,26 @@
    "members": [],
    "id": 119666,
    "added": "2026-10-26"
+  },
+  {
+   "date": "2027-03-27",
+   "type": "tour",
+   "title": "CYNHN TOUR 2027",
+   "note": "愛知・THE BOTTOM LINE",
+   "hl": false,
+   "src": [
+    {
+     "label": "CYNHN 公式サイト",
+     "url": "https://cynhn.com/contents/1128522"
+    }
+   ],
+   "tags": [
+    "ツアー"
+   ],
+   "imp": 2,
+   "members": [],
+   "id": 980151,
+   "added": "2026-12-22"
   },
   {
    "date": "2027-04-11",
