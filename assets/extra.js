@@ -1,4 +1,4 @@
-/* 青の記録：トップの「今日は何の日」「思い出をひとつ」「最近追加」と、特集ページ（曲・メンバー・年の振り返り・参戦記録）
+/* 青の記録：トップの「つぎの現場」「今日は何の日」「思い出をひとつ」「最近追加」と、特集ページ（曲・メンバー・年の振り返り・参戦記録）
    app.js がデータを読み込んだあと（cyn:ready）に動く。ページは #songs / #song/曲名 / #members / #member/名前 / #recap/2023 / #mylog / #special/2026-11-16 */
 (function () {
   "use strict";
@@ -33,6 +33,22 @@
     return SONGS;
   }
   function daysSince(d) { return Math.round((new Date(C.TODAY) - new Date(d)) / 864e5); }
+
+  // ---- トップ：つぎの現場（今日以降のライブ・ツアー・イベント。いちばん近い日を大きく、その先を5件）
+  function renderNext() {
+    var list = C.DATA.events.filter(function (e) { return e.date.length === 10 && e.date >= C.TODAY && ["live", "tour", "event"].indexOf(e.type) >= 0 && !e.status; });
+    if (!list.length) return;
+    var wd = function (d) { return "（" + "日月火水木金土"[new Date(d + "T00:00:00Z").getUTCDay()] + "）"; };
+    var day = function (d) { return (d.slice(0, 4) !== C.TODAY.slice(0, 4) ? d.slice(0, 4) + "年" : "") + C.md(d) + wd(d); };
+    var row = function (e) { return '<a href="#' + e.date.slice(0, 4) + "/" + e.id + '">' + C.esc(e.title) + "</a>" + (e.note ? '<span class="nx-v">' + C.esc(e.note) + "</span>" : ""); };
+    var d0 = list[0].date, n = -daysSince(d0), first = list.filter(function (e) { return e.date === d0; }), rest = list.slice(first.length);
+    var li = function (e) { return '<li><span class="nx-d">' + C.esc(day(e.date)) + '</span><span class="nx-t">' + row(e) + "</span></li>"; };
+    $("next").innerHTML = '<div class="nx-main"><p class="nx-count">' + (n === 0 ? "<b>今日</b>" : n === 1 ? "<b>明日</b>" : "あと<b>" + n + "</b>日") + '</p><div><h2 id="next-title">つぎの現場 <small>' + C.esc(day(d0)) + "</small></h2>" +
+      first.map(function (e) { return '<p class="nx-first">' + row(e) + "</p>"; }).join("") + "</div></div>" +
+      (rest.length ? '<ul class="nx-list">' + rest.slice(0, 5).map(li).join("") + "</ul>" : "") +
+      (rest.length > 5 ? '<details class="nx-more"><summary>この先の予定をすべて見る（ほか' + (rest.length - 5) + '件）</summary><ul class="nx-list">' + rest.slice(5).map(li).join("") + "</ul></details>" : "");
+    $("next").hidden = false;
+  }
 
   // ---- トップ：今日は何の日
   function renderToday() {
@@ -326,7 +342,7 @@
 
   document.addEventListener("cyn:ready", function () {
     C = window.CYN;
-    renderToday(); renderRecent();
+    renderNext(); renderToday(); renderRecent();
     $("memory-btn").addEventListener("click", randomMemory);
     var y = C.TODAY.slice(0, 4); $("recap-link").href = "#recap/" + y;
     var sp = C.DATA.events.filter(function (e) { return e.special && !C.isUpcoming(e.date); }).pop(), qk = document.querySelector("nav.quick");

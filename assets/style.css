@@ -342,3 +342,21 @@ body.is-page #ov, body.is-page #home, body.is-page #list, body.is-page #about { 
 .sp-item .tweets { margin-top: 10px; }
 .sp-analysis { background: var(--card); border: 1px solid var(--mist); border-radius: 12px; padding: 4px 18px 10px; margin-top: 18px; }
 .sp-analysis h4 { font-size: .92rem; margin: 16px 0 4px; color: var(--blue); }
+
+/* トップ：つぎの現場 */
+.next { padding: 16px 18px; margin-bottom: 14px; }
+.nx-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 22px; align-items: center; }
+.nx-count { margin: 0; font-family: var(--serif); font-weight: 800; color: var(--blue); white-space: nowrap; }
+.nx-count b { font-size: 2.6rem; line-height: 1.1; margin: 0 .1em; font-variant-numeric: tabular-nums; }
+.next h2 { margin: 0; font-size: 1.05rem; }
+.next h2 small { font-family: var(--sans); font-weight: 500; font-size: .85rem; color: var(--ink-2); margin-left: 6px; }
+.nx-first { margin: 2px 0 0; font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.next a { color: var(--ink); text-decoration: none; }
+.next a:hover { color: var(--blue); text-decoration: underline; }
+.nx-v { font-weight: 400; font-size: .78rem; color: var(--ink-2); margin-left: 10px; }
+.nx-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.nx-list li { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 0 10px; padding: 6px 0; border-top: 1px solid var(--mist); font-size: .9rem; }
+.nx-d { color: var(--ink-2); font-size: .82rem; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.nx-more summary { cursor: pointer; font-size: .85rem; color: var(--blue); padding: 8px 0 0; border-top: 1px solid var(--mist); }
+.nx-more .nx-list { margin-top: 8px; }
+@media (max-width: 560px) { .nx-main { gap: 4px 14px; } .nx-count b { font-size: 2rem; } .nx-list li { grid-template-columns: 1fr; } .nx-v { display: block; margin-left: 0; } }
